@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Notificação de Transferência</title>
+<style>
+  body {
+    background-color: #7E2DE4;
+    color: white;
+    font-family: Arial, sans-serif;
+    text-align: center;
+    padding: 20px;
+  }
+  input, button {
+    margin: 10px;
+    padding: 10px;
+    border-radius: 8px;
+    border: none;
+    font-size: 16px;
+  }
+  input {
+    width: 80%;
+  }
+  button {
+    background-color: white;
+    color: #7E2DE4;
+    font-weight: bold;
+    cursor: pointer;
+  }
+</style>
+</head>
+<body>
+
+<h1>Transferência Recebida</h1>
+<input type="number" id="valor" placeholder="Digite o valor (ex: 25000)">
+<input type="text" id="mensagem" placeholder="Digite a mensagem">
+<br>
+<button onclick="agendarNotificacao()">Enviar Notificação</button>
+
+<script>
+function pedirPermissao() {
+  if (Notification.permission !== "granted") {
+    Notification.requestPermission();
+  }
+}
+
+function formatarReais(valor) {
+  return (valor / 100).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+}
+
+function agendarNotificacao() {
+  const valor = document.getElementById('valor').value;
+  const mensagem = document.getElementById('mensagem').value || "recebidos via Pix";
+
+  if (!valor) {
+    alert("Digite um valor");
+    return;
+  }
+
+  setTimeout(() => {
+    new Notification("Transferência recebida", {
+      body: `${formatarReais(valor)} ${mensagem}`,
+      icon: "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/WhatsApp.svg/2048px-WhatsApp.svg.png" // Ícone genérico
+    });
+  }, 120000); // 2 minutos = 120000 ms
+
+  alert("Notificação agendada para 2 minutos!");
+}
+
+pedirPermissao();
+</script>
+
+</body>
+</html>
